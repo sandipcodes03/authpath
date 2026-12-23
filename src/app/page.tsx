@@ -18,11 +18,24 @@ import {
   Globe,
 } from "lucide-react";
 
-const apps = [
-  { name: "Google", category: "Identity & Productivity", level: "Advanced", time: "Varies by verification requirements", initial: "G", color: "bg-red-50 text-red-600" },
-  { name: "Slack", category: "Communication", level: "Easy", time: "Depends on app configuration", initial: "S", color: "bg-purple-50 text-purple-600" },
-  { name: "Notion", category: "Productivity", level: "Moderate", time: "Depends on integration type", initial: "N", color: "bg-slate-100 text-slate-900" },
-];
+import { providers } from "@/data/providers";
+
+const providerColors: Record<string, string> = {
+  google: "bg-red-50 text-red-600",
+  slack: "bg-purple-50 text-purple-600",
+  notion: "bg-slate-100 text-slate-900",
+  hubspot: "bg-orange-50 text-orange-600",
+};
+
+const apps = providers.map((provider) => ({
+  name: provider.name,
+  category: provider.category,
+  level: provider.complexity,
+  time: provider.estimatedHours,
+  initial: provider.name.charAt(0),
+  id: provider.id,
+  color: providerColors[provider.id] ?? "bg-blue-50 text-blue-600",
+}));
 
 const navigation = [
   { label: "Overview", icon: LayoutDashboard, href: "/" },
@@ -45,10 +58,21 @@ export default function Home() {
           </div>
         </div>
 
-        <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400">Workspace</p>
+        <p className="mb-3 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+          Workspace
+        </p>
+
         <nav className="space-y-1">
           {navigation.map((item, index) => (
-            <a key={item.label} href={item.href} className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${index === 0 ? "bg-blue-50 text-blue-700" : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"}`}>
+            <a
+              key={item.label}
+              href={item.href}
+              className={`flex items-center gap-3 rounded-lg px-3 py-3 text-sm font-medium transition ${
+                index === 0
+                  ? "bg-blue-50 text-blue-700"
+                  : "text-slate-500 hover:bg-slate-50 hover:text-slate-900"
+              }`}
+            >
               <item.icon size={18} />
               {item.label}
             </a>
@@ -60,11 +84,18 @@ export default function Home() {
             <Zap size={17} />
             <span className="text-sm font-semibold">AI Research</span>
           </div>
-          <p className="mb-4 text-xs leading-5 text-slate-600">Discover OAuth requirements for any application.</p>
-          <a href="/research" className="text-xs font-semibold text-blue-700">Start researching →</a>
+          <p className="mb-4 text-xs leading-5 text-slate-600">
+            Discover OAuth requirements for any application.
+          </p>
+          <a href="/research" className="text-xs font-semibold text-blue-700">
+            Start researching →
+          </a>
         </div>
 
-        <a href="/settings" className="mt-5 flex items-center gap-3 px-3 py-2 text-sm text-slate-500">
+        <a
+          href="/settings"
+          className="mt-5 flex items-center gap-3 px-3 py-2 text-sm text-slate-500"
+        >
           <Settings size={18} /> Settings
         </a>
       </aside>
@@ -76,33 +107,73 @@ export default function Home() {
             <span>/</span>
             <span className="font-medium text-slate-800">Overview</span>
           </div>
+
           <div className="flex items-center gap-3">
-            <button aria-label="Search" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><Search size={19} /></button>
-            <button aria-label="Notifications" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><Bell size={19} /></button>
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">ST</div>
+            <button aria-label="Search" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100">
+              <Search size={19} />
+            </button>
+            <button aria-label="Notifications" className="rounded-lg p-2 text-slate-500 hover:bg-slate-100">
+              <Bell size={19} />
+            </button>
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
+              ST
+            </div>
           </div>
         </header>
 
         <div className="mx-auto max-w-7xl p-5 md:p-8">
           <div className="mb-8 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
             <div>
-              <p className="mb-2 text-sm text-slate-500">Your integration workspace</p>
-              <h2 className="text-3xl font-bold tracking-tight">Welcome to AuthPath</h2>
-              <p className="mt-2 text-sm text-slate-500">Know what it takes to integrate before you start building.</p>
+              <p className="mb-2 text-sm text-slate-500">
+                Your integration workspace
+              </p>
+              <h2 className="text-3xl font-bold tracking-tight">
+                Welcome to AuthPath
+              </h2>
+              <p className="mt-2 text-sm text-slate-500">
+                Know what it takes to integrate before you start building.
+              </p>
             </div>
-            <a href="/research" className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700">
+
+            <a
+              href="/research"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+            >
               <Plus size={17} /> Research an app
             </a>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
             {[
-              { label: "Tracked applications", value: "03", icon: Globe, note: "Explore providers" },
-              { label: "Guides generated", value: "00", icon: BookOpen, note: "Build your library" },
-              { label: "Ready to integrate", value: "02", icon: CheckCircle2, note: "Sample data" },
-              { label: "Research in progress", value: "00", icon: BrainCircuit, note: "No active research" },
+              {
+                label: "Tracked applications",
+                value: String(apps.length).padStart(2, "0"),
+                icon: Globe,
+                note: "Explore providers",
+              },
+              {
+                label: "Guides generated",
+                value: "00",
+                icon: BookOpen,
+                note: "Build your library",
+              },
+              {
+                label: "Ready to integrate",
+                value: "—",
+                icon: CheckCircle2,
+                note: "Awaiting validation",
+              },
+              {
+                label: "Research in progress",
+                value: "00",
+                icon: BrainCircuit,
+                note: "No active research",
+              },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-xl border border-slate-200 bg-white p-5">
+              <div
+                key={stat.label}
+                className="rounded-xl border border-slate-200 bg-white p-5"
+              >
                 <div className="mb-5 flex items-center justify-between">
                   <span className="text-sm text-slate-500">{stat.label}</span>
                   <stat.icon size={19} className="text-slate-400" />
@@ -118,29 +189,52 @@ export default function Home() {
               <div className="flex items-center justify-between border-b border-slate-100 p-5">
                 <div>
                   <h3 className="font-semibold">Explore applications</h3>
-                  <p className="mt-1 text-xs text-slate-500">Popular OAuth providers to get started.</p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Popular OAuth providers to get started.
+                  </p>
                 </div>
-                <a href="/directory" className="flex items-center gap-1 text-xs font-semibold text-blue-600">View all <ArrowUpRight size={14} /></a>
+                <a
+                  href="/directory"
+                  className="flex items-center gap-1 text-xs font-semibold text-blue-600"
+                >
+                  View all <ArrowUpRight size={14} />
+                </a>
               </div>
+
               <div className="divide-y divide-slate-100">
                 {apps.map((app) => (
-                  <div key={app.name} className="flex items-center justify-between gap-3 p-5">
+                  <div
+                    key={app.id}
+                    className="flex items-center justify-between gap-3 p-5"
+                  >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-base font-bold ${app.color}`}>{app.initial}</div>
+                      <div
+                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-base font-bold ${app.color}`}
+                      >
+                        {app.initial}
+                      </div>
                       <div>
                         <p className="text-sm font-semibold">{app.name}</p>
-                        <p className="mt-1 text-xs text-slate-400">{app.category}</p>
+                        <p className="mt-1 text-xs text-slate-400">
+                          {app.category}
+                        </p>
                       </div>
                     </div>
+
                     <div className="hidden max-w-48 text-right sm:block">
                       <p className="text-xs font-medium">{app.level}</p>
                       <p className="mt-1 text-xs text-slate-400">{app.time}</p>
                     </div>
+
                     <ChevronRight size={17} className="text-slate-400" />
                   </div>
                 ))}
               </div>
-              <p className="px-5 pb-4 text-[11px] text-slate-400">Complexity labels are preliminary and require evidence-based validation.</p>
+
+              <p className="px-5 pb-4 text-[11px] text-slate-400">
+                Complexity labels and estimates are preliminary and require
+                evidence-based validation.
+              </p>
             </div>
 
             <div className="space-y-6">
@@ -149,8 +243,14 @@ export default function Home() {
                   <BrainCircuit size={20} className="text-blue-600" />
                   <h3 className="font-semibold">AI-powered research</h3>
                 </div>
-                <p className="mb-5 text-sm leading-6 text-slate-500">Have a new application in mind? Let AuthPath investigate its OAuth setup requirements.</p>
-                <a href="/research" className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 py-3 text-sm font-semibold hover:bg-slate-50">
+                <p className="mb-5 text-sm leading-6 text-slate-500">
+                  Have a new application in mind? Let AuthPath investigate its
+                  OAuth setup requirements.
+                </p>
+                <a
+                  href="/research"
+                  className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 py-3 text-sm font-semibold hover:bg-slate-50"
+                >
                   Research an application <ArrowUpRight size={16} />
                 </a>
               </div>
@@ -161,10 +261,14 @@ export default function Home() {
                   <h3 className="font-semibold">Recent activity</h3>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="rounded-lg bg-slate-100 p-2"><GitBranch size={17} className="text-slate-600" /></div>
+                  <div className="rounded-lg bg-slate-100 p-2">
+                    <GitBranch size={17} className="text-slate-600" />
+                  </div>
                   <div>
                     <p className="text-sm font-medium">Workspace created</p>
-                    <p className="mt-1 text-xs text-slate-400">Your AuthPath journey starts here.</p>
+                    <p className="mt-1 text-xs text-slate-400">
+                      Your AuthPath journey starts here.
+                    </p>
                   </div>
                 </div>
               </div>
